@@ -4,14 +4,62 @@ import React, { useState } from "react";
 import { siteConfig } from "@/content/site";
 import { ProjectVisual } from "@/components/ui/ProjectVisual";
 
-const INDUSTRY_COPY: Record<string, { name: string; description: string }> = {
-  "01": { name: "Software & Tech", description: "Tools and apps built around your product." },
-  "02": { name: "Online Stores", description: "Help customers shop and track orders." },
-  "03": { name: "Healthcare & Wellness", description: "Easier booking, fewer missed calls." },
-  "04": { name: "Education & Training", description: "Simple tools for students and teachers." },
-  "05": { name: "Real Estate", description: "Answer buyer questions and show listings." },
-  "06": { name: "Professional Services", description: "Less admin, happier clients." },
-  "07": { name: "Restaurants", description: "Orders go straight to the kitchen." },
+const INDUSTRY_COPY: Record<
+  string,
+  { name: string; description: string; photo?: { src: string; alt: string } }
+> = {
+  "01": {
+    name: "Software & Tech",
+    description: "Tools and apps built around your product.",
+    photo: {
+      src: "/industries/01-software.jpg",
+      alt: "Software workstation with desktop display and keyboard",
+    },
+  },
+  "02": {
+    name: "Online Stores",
+    description: "Help customers shop and track orders.",
+    photo: {
+      src: "/industries/02-retail.jpg",
+      alt: "Shopper browsing garments inside a modern retail boutique",
+    },
+  },
+  "03": {
+    name: "Healthcare & Wellness",
+    description: "Easier booking, fewer missed calls.",
+    photo: {
+      src: "/industries/03-healthcare.jpg",
+      alt: "Clean modern medical clinic treatment room",
+    },
+  },
+  "04": {
+    name: "Education & Training",
+    description: "Simple tools for students and teachers.",
+    photo: {
+      src: "/industries/04-education.jpg",
+      alt: "Students studying with laptop and notes at university library desks",
+    },
+  },
+  "05": {
+    name: "Real Estate",
+    description: "Answer buyer questions and show listings.",
+    photo: {
+      src: "/industries/05-realestate.jpg",
+      alt: "Modern residential home exterior with architectural roofline and palms",
+    },
+  },
+  "06": {
+    name: "Professional Services",
+    description: "Less admin, happier clients.",
+    photo: {
+      src: "/industries/06-services.jpg",
+      alt: "Modern dual-monitor desk setup in a dark workspace",
+    },
+  },
+  "07": {
+    name: "Restaurants",
+    description: "Orders go straight to the kitchen.",
+  },
 };
 
 export function IndustriesIndex() {
@@ -74,13 +122,15 @@ export function IndustriesIndex() {
                 variant="gelafehaus"
                 className="industry-real-work"
               />
-            ) : (
-              <div className="industry-preview-card" key={activeIndex}>
-                <span className="t-label">Industry preview</span>
-                <h3>{activeIndustry.name}</h3>
-                <p>{activeIndustry.description}</p>
+            ) : activeIndustry.photo ? (
+              <div className="industry-photo-wrap" key={activeIndex}>
+                <img
+                  src={activeIndustry.photo.src}
+                  alt={activeIndustry.photo.alt}
+                  loading="eager"
+                />
               </div>
-            )}
+            ) : null}
           </div>
         </div>
       </div>
