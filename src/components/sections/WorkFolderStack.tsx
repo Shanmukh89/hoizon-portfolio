@@ -61,7 +61,11 @@ function FolderCard({
         </button>
       </div>
 
-      <div className={`wf-card__body${index === 0 ? " is-first" : ""}`}>
+      <div
+        className={`wf-card__body${index === 0 ? " is-first" : ""}${
+          index === projects.length - 1 ? " is-last" : ""
+        }`}
+      >
         {nextCardRef ? (
           <motion.div
             className="wf-card__dim"
