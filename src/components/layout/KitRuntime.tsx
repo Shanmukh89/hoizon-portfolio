@@ -196,6 +196,15 @@ export function KitRuntime() {
   const pathname = usePathname();
 
   useEffect(() => {
+    if (!document.querySelector('link[href="/assets/kit-bundle.css"]')) {
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = "/assets/kit-bundle.css";
+      document.head.appendChild(link);
+    }
+  }, []);
+
+  useEffect(() => {
     let cancelled = false;
     const cleanups: Array<() => void> = [];
     const html = document.documentElement;
@@ -296,25 +305,24 @@ export function KitRuntime() {
       document.documentElement.dataset.ready = "1";
     }
 
+    let booted = false;
     const runBoot = () => {
+      if (booted || cancelled) return;
+      booted = true;
       boot().catch((err) => {
         console.warn("KitRuntime:", err);
         document.documentElement.dataset.ready = "1";
       });
     };
 
-    const hasIdle = typeof window.requestIdleCallback === "function";
-    const handle = hasIdle
-      ? window.requestIdleCallback(runBoot, { timeout: 1800 })
-      : window.setTimeout(runBoot, 350);
+    const events = ["scroll", "pointerdown", "keydown", "touchstart"] as const;
+    events.forEach((ev) => window.addEventListener(ev, runBoot, { once: true, passive: true }));
+    const timer = window.setTimeout(runBoot, 3500);
 
     return () => {
       cancelled = true;
-      if (hasIdle && typeof window.cancelIdleCallback === "function") {
-        window.cancelIdleCallback(handle);
-      } else {
-        window.clearTimeout(handle);
-      }
+      window.clearTimeout(timer);
+      events.forEach((ev) => window.removeEventListener(ev, runBoot));
       cleanups.forEach((fn) => fn());
       try {
         momentsMod?.unmountAll(document);

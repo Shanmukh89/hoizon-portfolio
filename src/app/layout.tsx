@@ -105,12 +105,11 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link rel="stylesheet" href="/assets/system.css" />
-        <link rel="stylesheet" href="/assets/kit-bundle.css" />
         <style dangerouslySetInnerHTML={{ __html: BRAND_CSS }} />
         <Script id="taste-boot" strategy="beforeInteractive">
           {EARLY_MOTION_BOOT}
         </Script>
-        <Script src="/assets/backgrounds/backgrounds.js" strategy="afterInteractive" />
+        <Script src="/assets/backgrounds/backgrounds.js" strategy="lazyOnload" />
       </head>
       <body>
         <script
