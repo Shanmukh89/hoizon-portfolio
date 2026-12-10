@@ -6,7 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.url.replace(/\/$/, "");
   const now = new Date();
 
-  const staticRoutes = ["", "/services", "/work"].map(
+  const staticRoutes = ["", "/services", "/work", "/privacy", "/terms"].map(
     (route) => ({
       url: `${baseUrl}${route}`,
       lastModified: now,

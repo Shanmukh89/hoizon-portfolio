@@ -3,9 +3,9 @@ export const siteConfig = {
   tagline: "Bring us the problem. We build the fix.",
   description:
     "Hoizon builds custom websites, smart assistants, and business tools for growing companies.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
-  isPlaceholderDomain: !process.env.NEXT_PUBLIC_SITE_URL,
-  email: "hoizonai@gmail.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://hoizonai.com",
+  isPlaceholderDomain: false,
+  email: "shanmukh@hoizonai.com",
   timezone: "Asia/Kolkata (IST, UTC+5:30)",
   socials: {
     linkedin: "https://www.linkedin.com/in/sanmuk/",

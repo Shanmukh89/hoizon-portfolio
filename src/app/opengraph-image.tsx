@@ -53,7 +53,7 @@ export default function OpenGraphImage() {
           }}
         >
           <span>Serving clients worldwide</span>
-          <span style={{ color: "#FF6A2B" }}>hoizonai@gmail.com</span>
+          <span style={{ color: "#FF6A2B" }}>shanmukh@hoizonai.com</span>
         </div>
       </div>
     ),

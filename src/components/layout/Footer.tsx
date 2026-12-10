@@ -102,6 +102,10 @@ export function Footer() {
 
           <div className="footer__legal">
             <span>&copy; {new Date().getFullYear()} {siteConfig.name}</span>
+            <span style={{ display: "inline-flex", gap: "16px", flexWrap: "wrap" }}>
+              <Link href="/privacy">Privacy Policy</Link>
+              <Link href="/terms">Terms of Service</Link>
+            </span>
             <span className="credits">
               Product names and logos are trademarks of their owners.
             </span>
