@@ -1,0 +1,28 @@
+/* Hoizon Design Tokens — paired with taste-skill system.css & Chivo typography */
+
+:root {
+  /* Core palette aliases aligned with start.mjs brand output */
+  --bg: #0a0a0b;
+  --surface-1: #111113;
+  --surface-2: #17171a;
+  --hairline: rgba(255, 255, 255, 0.08);
+  --hairline-strong: rgba(255, 255, 255, 0.16);
+
+  --text: #f2f2f0;
+  --text-muted: #9b9ba3;
+  --text-faint: #717178;
+  --text-decorative: #5a5a60;
+
+  --accent: #ff6a2b;
+  --accent-hover: #ff7f47;
+  --accent-glow: rgba(255, 106, 43, 0.08);
+
+  --container-max: 1280px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 200ms;
+  --duration-base: 400ms;
+  --duration-slow: 700ms;
+}
