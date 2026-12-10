@@ -62,27 +62,14 @@ export function Header() {
     const area = headerRef.current;
     if (!area) return;
 
-    let cancelled = false;
-    let mounted = false;
-    const initGlass = () => {
-      if (cancelled || mounted) return;
-      mounted = true;
-      const glass = createLiquidGlass(area, {
-        transparentOutside: true,
-        colors: ["#0d0e11", "#1a1b22", "#3a1d14", "#8a3b1e"],
-      });
-      glassRef.current = glass;
-    };
-
-    const events = ["pointermove", "scroll", "keydown", "touchstart"] as const;
-    events.forEach((ev) => window.addEventListener(ev, initGlass, { once: true, passive: true }));
-    const timer = window.setTimeout(initGlass, 5000);
+    const glass = createLiquidGlass(area, {
+      transparentOutside: true,
+      colors: ["#0d0e11", "#1a1b22", "#3a1d14", "#8a3b1e"],
+    });
+    glassRef.current = glass;
 
     return () => {
-      cancelled = true;
-      window.clearTimeout(timer);
-      events.forEach((ev) => window.removeEventListener(ev, initGlass));
-      glassRef.current?.destroy();
+      glass.destroy();
       glassRef.current = null;
     };
   }, []);

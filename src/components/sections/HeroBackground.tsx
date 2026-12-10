@@ -227,12 +227,7 @@ export function HeroBackground() {
       return;
     }
 
-    let cleanupWebGL: (() => void) | null = null;
-    let cancelled = false;
-
-    const startWebGL = () => {
-      if (cancelled) return;
-      const canvas = document.createElement("canvas");
+    const canvas = document.createElement("canvas");
     canvas.className = "hz-hero__canvas";
     canvas.setAttribute("aria-hidden", "true");
     container.appendChild(canvas);
@@ -467,7 +462,7 @@ export function HeroBackground() {
 
     syncLoop();
 
-    cleanupWebGL = () => {
+    return () => {
       disposed = true;
       stopLoop();
       resizeObserver.disconnect();
@@ -485,25 +480,6 @@ export function HeroBackground() {
       canvas.width = 0;
       canvas.height = 0;
       canvas.remove();
-    };
-    };
-
-    let started = false;
-    const triggerStart = () => {
-      if (started || cancelled) return;
-      started = true;
-      startWebGL();
-    };
-
-    const events = ["pointermove", "scroll", "keydown", "touchstart"] as const;
-    events.forEach((ev) => window.addEventListener(ev, triggerStart, { once: true, passive: true }));
-    const idleHandle = window.setTimeout(triggerStart, 5000);
-
-    return () => {
-      cancelled = true;
-      window.clearTimeout(idleHandle);
-      events.forEach((ev) => window.removeEventListener(ev, triggerStart));
-      cleanupWebGL?.();
     };
   }, []);
 

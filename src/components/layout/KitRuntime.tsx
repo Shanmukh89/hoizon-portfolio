@@ -196,15 +196,6 @@ export function KitRuntime() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (!document.querySelector('link[href="/assets/kit-bundle.css"]')) {
-      const link = document.createElement("link");
-      link.rel = "stylesheet";
-      link.href = "/assets/kit-bundle.css";
-      document.head.appendChild(link);
-    }
-  }, []);
-
-  useEffect(() => {
     let cancelled = false;
     const cleanups: Array<() => void> = [];
     const html = document.documentElement;
@@ -303,26 +294,36 @@ export function KitRuntime() {
 
       scanGuards();
       document.documentElement.dataset.ready = "1";
+
+      // Promote lazy images to eager after boot so clipped/below-fold fragments draw cleanly while HTML source preserves loading="lazy"
+      const imgs = [...document.querySelectorAll<HTMLImageElement>("img")];
+      imgs.forEach((img) => {
+        if (img.loading === "lazy") img.loading = "eager";
+        if (img.complete && img.getAttribute("src") && !img.naturalWidth) {
+          img.decode().catch(() => {});
+        }
+      });
     }
 
-    let booted = false;
     const runBoot = () => {
-      if (booted || cancelled) return;
-      booted = true;
       boot().catch((err) => {
         console.warn("KitRuntime:", err);
         document.documentElement.dataset.ready = "1";
       });
     };
 
-    const events = ["scroll", "pointerdown", "keydown", "touchstart"] as const;
-    events.forEach((ev) => window.addEventListener(ev, runBoot, { once: true, passive: true }));
-    const timer = window.setTimeout(runBoot, 5000);
+    const hasIdle = typeof window.requestIdleCallback === "function";
+    const handle = hasIdle
+      ? window.requestIdleCallback(runBoot, { timeout: 1200 })
+      : window.setTimeout(runBoot, 250);
 
     return () => {
       cancelled = true;
-      window.clearTimeout(timer);
-      events.forEach((ev) => window.removeEventListener(ev, runBoot));
+      if (hasIdle && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(handle);
+      } else {
+        window.clearTimeout(handle);
+      }
       cleanups.forEach((fn) => fn());
       try {
         momentsMod?.unmountAll(document);

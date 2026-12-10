@@ -1,5 +1,4 @@
 import React from "react";
-import Image from "next/image";
 
 interface BrowserFrameProps {
   src: string;
@@ -8,7 +7,6 @@ interface BrowserFrameProps {
   className?: string;
   frameBg?: string;
   priority?: boolean;
-  sizes?: string;
 }
 
 /**
@@ -21,7 +19,6 @@ export function BrowserFrame({
   className = "",
   frameBg = "#141417",
   priority = false,
-  sizes = "(max-width: 767px) 92vw, (max-width: 1200px) 60vw, 680px",
 }: BrowserFrameProps) {
   return (
     <div
@@ -37,13 +34,11 @@ export function BrowserFrame({
         {urlLabel ? <span className="hz-browser__url">{urlLabel}</span> : null}
       </div>
       <div className="hz-browser__viewport">
-        <Image
+        <img
           src={src}
           alt={alt}
-          fill
-          sizes={sizes}
-          priority={priority}
-          quality={85}
+          loading={priority ? "eager" : "lazy"}
+          decoding={priority ? "sync" : "async"}
         />
       </div>
     </div>
