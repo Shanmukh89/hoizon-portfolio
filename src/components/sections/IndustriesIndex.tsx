@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { siteConfig } from "@/content/site";
 import { ProjectVisual } from "@/components/ui/ProjectVisual";
 
@@ -124,10 +125,12 @@ export function IndustriesIndex() {
               />
             ) : activeIndustry.photo ? (
               <div className="industry-photo-wrap" key={activeIndex}>
-                <img
+                <Image
                   src={activeIndustry.photo.src}
                   alt={activeIndustry.photo.alt}
-                  loading="eager"
+                  fill
+                  sizes="(max-width: 1023px) 92vw, 620px"
+                  quality={82}
                 />
               </div>
             ) : null}

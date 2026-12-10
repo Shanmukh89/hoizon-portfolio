@@ -62,14 +62,29 @@ export function Header() {
     const area = headerRef.current;
     if (!area) return;
 
-    const glass = createLiquidGlass(area, {
-      transparentOutside: true,
-      colors: ["#0d0e11", "#1a1b22", "#3a1d14", "#8a3b1e"],
-    });
-    glassRef.current = glass;
+    let cancelled = false;
+    const initGlass = () => {
+      if (cancelled) return;
+      const glass = createLiquidGlass(area, {
+        transparentOutside: true,
+        colors: ["#0d0e11", "#1a1b22", "#3a1d14", "#8a3b1e"],
+      });
+      glassRef.current = glass;
+    };
+
+    const hasIdle = typeof window.requestIdleCallback === "function";
+    const handle = hasIdle
+      ? window.requestIdleCallback(initGlass, { timeout: 1000 })
+      : window.setTimeout(initGlass, 250);
 
     return () => {
-      glass.destroy();
+      cancelled = true;
+      if (hasIdle && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(handle);
+      } else {
+        window.clearTimeout(handle);
+      }
+      glassRef.current?.destroy();
       glassRef.current = null;
     };
   }, []);

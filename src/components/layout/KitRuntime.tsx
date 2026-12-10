@@ -294,15 +294,6 @@ export function KitRuntime() {
 
       scanGuards();
       document.documentElement.dataset.ready = "1";
-
-      // Promote lazy images to eager after boot so clipped/below-fold fragments draw cleanly while HTML source preserves loading="lazy"
-      const imgs = [...document.querySelectorAll<HTMLImageElement>("img")];
-      imgs.forEach((img) => {
-        if (img.loading === "lazy") img.loading = "eager";
-        if (img.complete && img.getAttribute("src") && !img.naturalWidth) {
-          img.decode().catch(() => {});
-        }
-      });
     }
 
     const runBoot = () => {
@@ -314,8 +305,8 @@ export function KitRuntime() {
 
     const hasIdle = typeof window.requestIdleCallback === "function";
     const handle = hasIdle
-      ? window.requestIdleCallback(runBoot, { timeout: 1200 })
-      : window.setTimeout(runBoot, 250);
+      ? window.requestIdleCallback(runBoot, { timeout: 1800 })
+      : window.setTimeout(runBoot, 350);
 
     return () => {
       cancelled = true;

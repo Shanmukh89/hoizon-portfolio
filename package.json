@@ -14,6 +14,13 @@
   "author": "",
   "license": "ISC",
   "type": "commonjs",
+  "browserslist": [
+    "> 0.5%",
+    "last 2 versions",
+    "Firefox ESR",
+    "not dead",
+    "not op_mini all"
+  ],
   "dependencies": {
     "@animate-ui/react": "^2.4.6",
     "@calcom/embed-react": "^1.5.3",

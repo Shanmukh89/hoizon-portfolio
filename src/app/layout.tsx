@@ -90,10 +90,19 @@ export default function RootLayout({
       <head>
         <meta name="site-kind" content="software" />
         <meta name="page-type" content="software" />
-        <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="" />
         <link
-          href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500&display=swap"
-          rel="stylesheet"
+          rel="preload"
+          href="/fonts/GeneralSans-400.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href="/fonts/GeneralSans-500.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
         />
         <link rel="stylesheet" href="/assets/system.css" />
         <link rel="stylesheet" href="/assets/kit-bundle.css" />

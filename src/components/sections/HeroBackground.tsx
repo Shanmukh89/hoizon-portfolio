@@ -227,7 +227,12 @@ export function HeroBackground() {
       return;
     }
 
-    const canvas = document.createElement("canvas");
+    let cleanupWebGL: (() => void) | null = null;
+    let cancelled = false;
+
+    const startWebGL = () => {
+      if (cancelled) return;
+      const canvas = document.createElement("canvas");
     canvas.className = "hz-hero__canvas";
     canvas.setAttribute("aria-hidden", "true");
     container.appendChild(canvas);
@@ -462,7 +467,7 @@ export function HeroBackground() {
 
     syncLoop();
 
-    return () => {
+    cleanupWebGL = () => {
       disposed = true;
       stopLoop();
       resizeObserver.disconnect();
@@ -480,6 +485,22 @@ export function HeroBackground() {
       canvas.width = 0;
       canvas.height = 0;
       canvas.remove();
+    };
+    };
+
+    const hasIdle = typeof window.requestIdleCallback === "function";
+    const idleHandle = hasIdle
+      ? window.requestIdleCallback(startWebGL, { timeout: 600 })
+      : window.setTimeout(startWebGL, 120);
+
+    return () => {
+      cancelled = true;
+      if (hasIdle && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleHandle);
+      } else {
+        window.clearTimeout(idleHandle);
+      }
+      cleanupWebGL?.();
     };
   }, []);
 
