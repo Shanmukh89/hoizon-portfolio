@@ -305,16 +305,25 @@ export function KitRuntime() {
       });
     }
 
-    const timer = window.setTimeout(() => {
+    const runBoot = () => {
       boot().catch((err) => {
         console.warn("KitRuntime:", err);
         document.documentElement.dataset.ready = "1";
       });
-    }, 0);
+    };
+
+    const hasIdle = typeof window.requestIdleCallback === "function";
+    const handle = hasIdle
+      ? window.requestIdleCallback(runBoot, { timeout: 1200 })
+      : window.setTimeout(runBoot, 250);
 
     return () => {
       cancelled = true;
-      window.clearTimeout(timer);
+      if (hasIdle && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(handle);
+      } else {
+        window.clearTimeout(handle);
+      }
       cleanups.forEach((fn) => fn());
       try {
         momentsMod?.unmountAll(document);

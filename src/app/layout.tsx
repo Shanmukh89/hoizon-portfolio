@@ -96,27 +96,12 @@ export default function RootLayout({
           rel="stylesheet"
         />
         <link rel="stylesheet" href="/assets/system.css" />
-        <link rel="stylesheet" href="/assets/ui/cards.css" />
-        <link rel="stylesheet" href="/assets/motion/motion.css" />
-        <link rel="stylesheet" href="/assets/backgrounds/backgrounds.css" />
-        <link rel="stylesheet" href="/assets/layout/layout.css" />
-        <link rel="stylesheet" href="/assets/icons/icon.css" />
-        <link rel="stylesheet" href="/assets/diagrams/diagram.css" />
-        <link rel="stylesheet" href="/assets/ui/base.css" />
-        <link rel="stylesheet" href="/assets/ui/window/fragment.css" />
-        <link rel="stylesheet" href="/assets/ui/chat/fragment.css" />
-        <link rel="stylesheet" href="/assets/ui/notify/fragment.css" />
-        <link rel="stylesheet" href="/assets/ui/toggles/fragment.css" />
-        <link rel="stylesheet" href="/assets/ui/integrations/fragment.css" />
-        <link rel="stylesheet" href="/assets/ui/search/fragment.css" />
-        <link rel="stylesheet" href="/assets/ui/cursor/fragment.css" />
-        <link rel="stylesheet" href="/assets/ui/pipeline-board/fragment.css" />
-        <link rel="stylesheet" href="/assets/moments/liquid-type/moment.css" />
+        <link rel="stylesheet" href="/assets/kit-bundle.css" />
         <style dangerouslySetInnerHTML={{ __html: BRAND_CSS }} />
         <Script id="taste-boot" strategy="beforeInteractive">
           {EARLY_MOTION_BOOT}
         </Script>
-        <Script src="/assets/backgrounds/backgrounds.js" strategy="beforeInteractive" />
+        <Script src="/assets/backgrounds/backgrounds.js" strategy="afterInteractive" />
       </head>
       <body>
         <script
