@@ -317,7 +317,7 @@ export function KitRuntime() {
 
     const events = ["scroll", "pointerdown", "keydown", "touchstart"] as const;
     events.forEach((ev) => window.addEventListener(ev, runBoot, { once: true, passive: true }));
-    const timer = window.setTimeout(runBoot, 3500);
+    const timer = window.setTimeout(runBoot, 5000);
 
     return () => {
       cancelled = true;

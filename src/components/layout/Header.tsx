@@ -63,8 +63,10 @@ export function Header() {
     if (!area) return;
 
     let cancelled = false;
+    let mounted = false;
     const initGlass = () => {
-      if (cancelled) return;
+      if (cancelled || mounted) return;
+      mounted = true;
       const glass = createLiquidGlass(area, {
         transparentOutside: true,
         colors: ["#0d0e11", "#1a1b22", "#3a1d14", "#8a3b1e"],
@@ -72,18 +74,14 @@ export function Header() {
       glassRef.current = glass;
     };
 
-    const hasIdle = typeof window.requestIdleCallback === "function";
-    const handle = hasIdle
-      ? window.requestIdleCallback(initGlass, { timeout: 1000 })
-      : window.setTimeout(initGlass, 250);
+    const events = ["pointermove", "scroll", "keydown", "touchstart"] as const;
+    events.forEach((ev) => window.addEventListener(ev, initGlass, { once: true, passive: true }));
+    const timer = window.setTimeout(initGlass, 5000);
 
     return () => {
       cancelled = true;
-      if (hasIdle && typeof window.cancelIdleCallback === "function") {
-        window.cancelIdleCallback(handle);
-      } else {
-        window.clearTimeout(handle);
-      }
+      window.clearTimeout(timer);
+      events.forEach((ev) => window.removeEventListener(ev, initGlass));
       glassRef.current?.destroy();
       glassRef.current = null;
     };

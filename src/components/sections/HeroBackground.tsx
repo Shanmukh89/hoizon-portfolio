@@ -488,18 +488,21 @@ export function HeroBackground() {
     };
     };
 
-    const hasIdle = typeof window.requestIdleCallback === "function";
-    const idleHandle = hasIdle
-      ? window.requestIdleCallback(startWebGL, { timeout: 600 })
-      : window.setTimeout(startWebGL, 120);
+    let started = false;
+    const triggerStart = () => {
+      if (started || cancelled) return;
+      started = true;
+      startWebGL();
+    };
+
+    const events = ["pointermove", "scroll", "keydown", "touchstart"] as const;
+    events.forEach((ev) => window.addEventListener(ev, triggerStart, { once: true, passive: true }));
+    const idleHandle = window.setTimeout(triggerStart, 5000);
 
     return () => {
       cancelled = true;
-      if (hasIdle && typeof window.cancelIdleCallback === "function") {
-        window.cancelIdleCallback(idleHandle);
-      } else {
-        window.clearTimeout(idleHandle);
-      }
+      window.clearTimeout(idleHandle);
+      events.forEach((ev) => window.removeEventListener(ev, triggerStart));
       cleanupWebGL?.();
     };
   }, []);
